@@ -2,26 +2,49 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-const MIN_GAP = 24;      // px of breathing room required between logo and links
+const MIN_GAP = 24;
 const NAV_MARGIN_R = 40; // matches mr-10
 
-const links = [
-  { href: "/about", label: "About Us" },
-  { href: "/services", label: "Services" },
-  { href: "/contact", label: "Contact Us" },
+export type PageName = "About Us" | "Services" | "Contact Us";
+
+const links: { page: PageName; hash: string }[] = [
+  { page: "About Us", hash: "about" },
+  { page: "Services", hash: "services" },
+  { page: "Contact Us", hash: "contact" },
 ];
 
-export default function Header() {
+interface HeaderProps {
+  currentPage: PageName;
+  setCurrentPage: (page: PageName) => void;
+}
+
+export default function Header({ currentPage, setCurrentPage }: HeaderProps) {
   const headerRef = useRef<HTMLElement>(null);
   const logoRef = useRef<HTMLImageElement>(null);
   const linksRef = useRef<HTMLDivElement>(null);
 
   const [collapsed, setCollapsed] = useState(false);
   const [open, setOpen] = useState(false);
+
+  const go = (page: PageName) => {
+    setCurrentPage(page);
+    setOpen(false);
+  };
+
+  // Sync state <-> URL hash so links are shareable / back button works
+  useEffect(() => {
+    const fromHash = () => {
+      const h = window.location.hash.replace("#", "");
+      const match = links.find((l) => l.hash === h);
+      if (match) setCurrentPage(match.page);
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
+  }, [setCurrentPage]);
 
   useEffect(() => {
     const header = headerRef.current;
@@ -30,8 +53,6 @@ export default function Header() {
     if (!header || !logo || !linksEl) return;
 
     const check = () => {
-      // linksEl keeps its width even when collapsed (invisible + absolute),
-      // so we can always measure the "full" nav.
       const available = header.clientWidth - logo.offsetWidth - NAV_MARGIN_R;
       const needed = linksEl.offsetWidth + MIN_GAP;
       const shouldCollapse = needed > available;
@@ -44,16 +65,18 @@ export default function Header() {
     ro.observe(header);
     ro.observe(logo);
     ro.observe(linksEl);
-    // fonts (Metropolis) can change text width after load
     document.fonts?.ready.then(check);
 
     return () => ro.disconnect();
   }, []);
 
+  const linkClass = (page: PageName) =>
+    `font-normal ${currentPage === page ? "underline underline-offset-8" : ""}`;
+
   return (
     <header
       ref={headerRef}
-      className="relative z-10 flex items-center justify-between"
+      className="relative z-20 flex items-center justify-between"
     >
       <Image
         ref={logoRef}
@@ -65,7 +88,6 @@ export default function Header() {
       />
 
       <nav className="mr-10 mt-12 flex shrink-0 items-center gap-4 whitespace-nowrap font-metropolis text-[22px] text-black">
-        {/* Links: always rendered so they can be measured; hidden when collapsed */}
         <div
           ref={linksRef}
           className={
@@ -76,18 +98,22 @@ export default function Header() {
           aria-hidden={collapsed}
         >
           {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="font-normal"
+            <a
+              key={l.page}
+              href={`#${l.hash}`}
+              className={linkClass(l.page)}
               tabIndex={collapsed ? -1 : 0}
+              onClick={(e) => {
+                e.preventDefault();
+                window.history.pushState(null, "", `#${l.hash}`);
+                go(l.page);
+              }}
             >
-              {l.label}
-            </Link>
+              {l.page}
+            </a>
           ))}
         </div>
 
-        {/* Menu: only when links no longer fit */}
         {collapsed && (
           <button
             type="button"
@@ -103,14 +129,18 @@ export default function Header() {
       {collapsed && open && (
         <div className="absolute right-10 top-full mt-2 flex min-w-44 flex-col gap-3 rounded-lg bg-white p-4 font-metropolis text-[20px] text-black shadow-lg">
           {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="font-normal"
-              onClick={() => setOpen(false)}
+            <a
+              key={l.page}
+              href={`#${l.hash}`}
+              className={linkClass(l.page)}
+              onClick={(e) => {
+                e.preventDefault();
+                window.history.pushState(null, "", `#${l.hash}`);
+                go(l.page);
+              }}
             >
-              {l.label}
-            </Link>
+              {l.page}
+            </a>
           ))}
         </div>
       )}
