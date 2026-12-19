@@ -1,26 +1,62 @@
+/* app/globals.css */
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.bg-hero {
+  /* height: calc(var(--h-vh) * 1vh + var(--h-vw) * 1vw); */
+  /* background-image: url("/data/vector_art/bg.png"); */
+  background-image: url("/data/reference/introduction.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: 92% 100%;   /* x: 92%, y: bottom */
+}
+
+@font-face {
+  font-family: "Metropolis";
+  src: url("/data/fonts/metropolis/Metropolis-Light.otf") format("opentype");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Metropolis";
+  src: url("/data/fonts/metropolis/Metropolis-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Metropolis";
+  src: url("/data/fonts/metropolis/Metropolis-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+html {
+  scrollbar-width: none;       /* Firefox */
+  -ms-overflow-style: none;    /* old Edge/IE */
+}
+html::-webkit-scrollbar {
+  display: none;               /* Chrome, Safari, new Edge */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #171717;
+    --foreground: #ededed;
+  }
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --h-vh: 40;   /* 40% of tab height... */
+  --h-vw: 20;   /* ...plus 20% of tab width */
+}
+
+@theme inline {
+  --font-metropolis: "Metropolis", Arial, Helvetica, sans-serif;
 }
