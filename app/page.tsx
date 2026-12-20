@@ -12,7 +12,7 @@ export default function Page() {
 
   return (
     <main className="relative flex min-h-screen flex-col text-white">
-      <div className="bg-hero pointer-events-none fixed inset-0 z-0" />
+      <div className="bg-regular pointer-events-none fixed inset-0 z-0" />
       <Header currentPage={currentPage} setCurrentPage={setCurrentPage} />
 
       {currentPage === "About Us" && <Introduction />}

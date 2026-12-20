@@ -16,21 +16,20 @@ export default function Contacts() {
     <section className="@container relative z-10 flex flex-1 items-center px-6 pb-[clamp(24px,8vh,80px)] pt-[clamp(8px,2vh,24px)]">
       <div
         className="
-          mx-auto grid w-full max-w-[1600px] grid-cols-[minmax(0,1fr)] items-center gap-[clamp(12px,3vh,32px)]
-          @min-[900px]:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] @min-[900px]:gap-8
+          mx-auto grid w-full max-w-[1600px] grid-cols-[minmax(0,1fr)] items-center gap-[clamp(4px,1vh,4px)]
+          @min-[900px]:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] @min-[900px]:gap-8
         "
       >
         {/* Text: 30%, left in columns, below the image in rows */}
         <div className="order-2 mx-auto w-full max-w-[640px] @min-[900px]:order-1 @min-[900px]:mx-0 @min-[900px]:max-w-none">
-          <p className="mt-[clamp(8px,1.5vh,16px)] font-metropolis text-[clamp(0.875rem,min(1.4vw,2.2vh),1.375rem)] leading-relaxed">
+          <p className="mt-[clamp(1px,1.5vh,1px)] font-metropolis text-center text-[clamp(0.875rem,min(1.4vw,2.2vh),1.375rem)] leading-relaxed">
             Whenever you need quality printing of any kind, call us at<br></br>
             -- we aim to be your business partner.<br></br>
-            <b>Contacts:</b><br></br>
-            Address: Units 6 Paseo Alfonso, Brgy. Sta. Lucia,<br></br>
+            {/* <b>Contacts:</b><br></br> */}
+            <b>Address</b>: Units 6 Paseo Alfonso, Brgy. Sta. Lucia,<br></br>
             Ortigas Ave. Ext., Rosario, Pasig City<br></br>
-            Telephone: 7794-2338<br></br>
-            Mobile: 0945-408-4106<br></br>
-            Email: pkjxeleritas@gmail.com / pkjprinting@yahoo.com
+            <b>Telephone</b>: 7794-2338 | <b>Mobile</b>: 0945-408-4106<br></br>
+            <b>Email</b>: pkjxeleritas@gmail.com / pkjprinting@yahoo.com
           </p>
         </div>
 

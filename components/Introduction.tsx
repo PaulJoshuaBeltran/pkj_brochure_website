@@ -22,15 +22,12 @@ export default function Introduction() {
       >
         {/* Text: 30%, left in columns, below the image in rows */}
         <div className="order-2 mx-auto w-full max-w-[640px] @min-[900px]:order-1 @min-[900px]:mx-0 @min-[900px]:max-w-none">
-          <h1 className="font-metropolis text-[clamp(1.5rem,min(3vw,5vh),3.5rem)] font-bold leading-tight">
+          <h1 className="font-metropolis text-center text-[clamp(1.5rem,min(3vw,5vh),3.5rem)] font-bold leading-tight">
             PKJ-XELERITAS DESIGNS &amp; PRINTS
           </h1>
-          <p className="mt-[clamp(8px,1.5vh,16px)] font-metropolis text-[clamp(0.875rem,min(1.4vw,2.2vh),1.375rem)] font-light leading-relaxed">
-            is a full-service commercial printing company registered at the
+          <p className="mt-[clamp(8px,1.5vh,16px)] font-metropolis text-center text-[clamp(0.875rem,min(1.4vw,2.2vh),1.375rem)] leading-relaxed">
+            is a full-service commercial printing company registered at the <b>Department of Trade and Industry</b>.
           </p>
-          <b className="mt-[clamp(8px,1.5vh,16px)] font-metropolis text-[clamp(0.875rem,min(1.4vw,2.2vh),1.375rem)] font-bold leading-relaxed">
-            Department of Trade and Industry.
-          </b>
         </div>
 
         {/* Image: 70%, right in columns, on top in rows */}

@@ -108,6 +108,8 @@ export default function Header({ currentPage, setCurrentPage }: HeaderProps) {
                 window.history.pushState(null, "", `#${l.hash}`);
                 go(l.page);
               }}
+              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#2f9aff')}
+              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '')}
             >
               {l.page}
             </a>
@@ -116,18 +118,21 @@ export default function Header({ currentPage, setCurrentPage }: HeaderProps) {
 
         {collapsed && (
           <button
+            className="rounded-md border-5 border-[#006dd4]"
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
+            onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#006dd4')}
+            onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'transparent')}
           >
-            {open ? <X /> : <Menu />}
+            {open ? <X color="#006dd4" /> : <Menu color="#006dd4" />}
           </button>
         )}
       </nav>
 
       {collapsed && open && (
-        <div className="absolute right-10 top-full mt-2 flex min-w-44 flex-col gap-3 rounded-lg bg-white p-4 font-metropolis text-[20px] text-black shadow-lg">
+        <div className="absolute right-10 top-full mt-2 flex min-w-44 flex-col gap-3 rounded-lg bg-[#a6ccff] p-4 font-metropolis text-[20px] text-black shadow-lg">
           {links.map((l) => (
             <a
               key={l.page}
@@ -138,6 +143,8 @@ export default function Header({ currentPage, setCurrentPage }: HeaderProps) {
                 window.history.pushState(null, "", `#${l.hash}`);
                 go(l.page);
               }}
+              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#2f9aff')}
+              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '')}
             >
               {l.page}
             </a>

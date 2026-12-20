@@ -22,10 +22,10 @@ export default function Services() {
       >
         {/* Text: 30%, left in columns, below the image in rows */}
         <div className="order-2 mx-auto w-full max-w-[640px] @min-[900px]:order-1 @min-[900px]:mx-0 @min-[900px]:max-w-none">
-          <p className="mt-[clamp(8px,1.5vh,16px)] font-metropolis text-[clamp(0.875rem,min(1.4vw,2.2vh),1.375rem)] leading-relaxed">
+          <p className="mt-[clamp(2px,1.5vh,2px)] font-metropolis text-[clamp(0.875rem,min(1.4vw,2.2vh),1.375rem)] leading-relaxed">
             We offer <b>graphic arts design services</b> and offset printing under one roof. Our services range from <b>conceptualization</b> and <b>design</b>, <b>desktop publishing</b>, and <b>offset printing</b>. Our services include printing of the following:<br></br>
           </p>
-          <ol>
+          <ol className="mt-[clamp(2px,1.5vh,2px)] font-metropolis text-[clamp(0.875rem,min(1.4vw,2.2vh),1.375rem)] leading-relaxed">
             <li>- Corporate brochures</li>
             <li>- Annual reports</li>
             <li>- Newsletters</li>
@@ -47,8 +47,8 @@ export default function Services() {
             sizes="(min-width: 900px) 70vw, 100vw"
             className="
               block h-auto w-full object-contain
-              max-h-[max(160px,calc(100dvh-24rem))]
-              @min-[900px]:max-h-[max(200px,calc(100dvh-5.5rem-8vh-3rem))]
+              max-h-[max(100px,calc(85dvh-24rem))]
+              @min-[900px]:max-h-[max(200px,calc(85dvh-5.5rem-8vh-3rem))]
             "
           />
         </div>
