@@ -1,21 +1,8 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "pkj-xeleritas-designs-prints",
-  "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
-  "compatibility_flags": [
-    "nodejs_compat",
-    "global_fetch_strictly_public",
-    "no_handle_cross_request_promise_resolution"
-],
   "assets": {
-    "directory": ".open-next/assets",
-    "binding": "ASSETS"
-  },
-  "services": [
-    {
-      "binding": "WORKER_SELF_REFERENCE",
-      "service": "pkj-xeleritas-designs-prints"
-    }
-  ]
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
 }
