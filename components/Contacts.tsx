@@ -22,7 +22,7 @@ export default function Contacts() {
       >
         {/* Text: 30%, left in columns, below the image in rows */}
         <div className="order-2 mx-auto w-full max-w-[640px] @min-[900px]:order-1 @min-[900px]:mx-0 @min-[900px]:max-w-none">
-          <p className="mt-[clamp(1px,1.5vh,1px)] font-metropolis text-black text-center text-[clamp(0.875rem,min(2.1vw,2.1vh),1.375rem)] leading-relaxed">
+          <p className="mt-[clamp(1px,1.5vh,1px)] font-metropolis text-black text-center text-[clamp(1.1rem,1vw,1.175rem)] leading-relaxed">
             Whenever you need quality printing of any kind, call us at<br></br>
             -- we aim to be your business partner.<br></br>
             {/* <b>Contacts:</b><br></br> */}
@@ -43,7 +43,7 @@ export default function Contacts() {
             sizes="(min-width: 900px) 70vw, 100vw"
             className="
               block h-auto w-full object-contain
-              max-h-[max(160px,calc(100dvh-24rem))]
+              max-h-[max(160px,calc(90dvh-24rem))]
               @min-[900px]:max-h-[max(200px,calc(100dvh-5.5rem-8vh-3rem))]
             "
           />
