@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PKJ Xeleritas Design and Prints",
+  title: "PKJ Xeleritas Designs and Prints",
   description: "Full-service commercial printing: graphic design and offset printing in Pasig City.",
 };
 

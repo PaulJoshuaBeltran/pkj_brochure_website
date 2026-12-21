@@ -13,7 +13,7 @@ import Image from "next/image";
 
 export default function Introduction() {
   return (
-    <section className="@container relative z-10 flex flex-1 items-center px-6 pb-[clamp(24px,8vh,80px)] pt-[clamp(8px,2vh,24px)]">
+    <section className="@container relative z-10 flex flex-1 items-center px-9 pb-[clamp(696px,8vh,1000px)] pt-[clamp(8px,2vh,24px)]">
       <div
         className="
           mx-auto grid w-full max-w-[1600px] grid-cols-[minmax(0,1fr)] items-center gap-[clamp(12px,3vh,32px)]
@@ -22,10 +22,10 @@ export default function Introduction() {
       >
         {/* Text: 30%, left in columns, below the image in rows */}
         <div className="order-2 mx-auto w-full max-w-[640px] @min-[900px]:order-1 @min-[900px]:mx-0 @min-[900px]:max-w-none">
-          <h1 className="font-metropolis text-center text-[clamp(1.5rem,min(3vw,5vh),3.5rem)] font-bold leading-tight">
+          <h1 className="font-metropolis text-center text-[clamp(1.5rem,min(4vw,4vh),3.5rem)] font-bold leading-tight">
             PKJ-XELERITAS DESIGNS &amp; PRINTS
           </h1>
-          <p className="mt-[clamp(8px,1.5vh,16px)] font-metropolis text-center text-[clamp(0.875rem,min(1.4vw,2.2vh),1.375rem)] leading-relaxed">
+          <p className="mt-[clamp(8px,1.5vh,16px)] font-metropolis text-center text-black text-[clamp(0.875rem,min(3.5vw,3.5vh),1.375rem)] leading-relaxed">
             is a full-service commercial printing company registered at the <b>Department of Trade and Industry</b>.
           </p>
         </div>

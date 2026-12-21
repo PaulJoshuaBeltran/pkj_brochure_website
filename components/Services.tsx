@@ -13,7 +13,7 @@ import Image from "next/image";
 
 export default function Services() {
   return (
-    <section className="@container relative z-10 flex flex-1 items-center px-6 pb-[clamp(24px,8vh,80px)] pt-[clamp(8px,2vh,24px)]">
+    <section className="@container relative z-10 flex flex-1 items-center px-9 pb-[clamp(226px,8vh,230px)] pt-[clamp(8px,2vh,24px)]">
       <div
         className="
           mx-auto grid w-full max-w-[1600px] grid-cols-[minmax(0,1fr)] items-center gap-[clamp(12px,3vh,32px)]
@@ -22,19 +22,24 @@ export default function Services() {
       >
         {/* Text: 30%, left in columns, below the image in rows */}
         <div className="order-2 mx-auto w-full max-w-[640px] @min-[900px]:order-1 @min-[900px]:mx-0 @min-[900px]:max-w-none">
-          <p className="mt-[clamp(2px,1.5vh,2px)] font-metropolis text-[clamp(0.875rem,min(1.4vw,2.2vh),1.375rem)] leading-relaxed">
-            We offer <b>graphic arts design services</b> and offset printing under one roof. Our services range from <b>conceptualization</b> and <b>design</b>, <b>desktop publishing</b>, and <b>offset printing</b>. Our services include printing of the following:<br></br>
-          </p>
-          <ol className="mt-[clamp(2px,1.5vh,2px)] font-metropolis text-[clamp(0.875rem,min(1.4vw,2.2vh),1.375rem)] leading-relaxed">
-            <li>- Corporate brochures</li>
-            <li>- Annual reports</li>
-            <li>- Newsletters</li>
-            <li>- Flyers/inserts</li>
-            <li>- Posters</li>
-            <li>- Packaging materials</li>
-            <li>- Office forms</li>
-            <li>- Invoices and receipts - BIR-accredited printer</li>
-          </ol>
+          <div className="font-metropolis text-black text-[clamp(1.1rem,1vw,1.975rem)] leading-relaxed space-y-4">
+            <p>
+              We offer <b>graphic arts design services</b> and offset printing under one roof. 
+              Our services range from <b>conceptualization</b> and <b>design</b>, 
+              <b>desktop publishing</b>, and <b>offset printing</b>. 
+              Our services include printing of the following:
+            </p>
+
+            <div className="grid grid-cols-2 gap-x-15 sm:gap-x-8">
+              <p>- Corporate brochures</p>
+              <p>- Newsletters</p>
+              <p>- Flyers/inserts</p>
+              <p>- Posters</p>
+              <p>- Packaging materials</p>
+              <p>- Office forms</p>
+              <p className="col-span-2">- Invoices and receipts - BIR-accredited printer</p>
+            </div>
+          </div>
         </div>
 
         {/* Image: 70%, right in columns, on top in rows */}

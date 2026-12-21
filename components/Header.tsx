@@ -84,10 +84,10 @@ export default function Header({ currentPage, setCurrentPage }: HeaderProps) {
         alt="PKJ Xeleritas Designs & Prints"
         width={416}
         height={70}
-        className="max-w-none shrink-0 translate-x-[-3.5%] translate-y-[-2%]"
+        className="max-w-none shrink-0 translate-x-[-3.5%] translate-y-[-15%]"
       />
 
-      <nav className="mr-10 mt-12 flex shrink-0 items-center gap-4 whitespace-nowrap font-metropolis text-[22px] text-black">
+      <nav className="mr-12 mt-6 flex shrink-0 items-center gap-4 whitespace-nowrap font-metropolis text-[22px] text-black">
         <div
           ref={linksRef}
           className={
