@@ -3,10 +3,7 @@
 
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-
-const MIN_GAP = 24;
-const NAV_MARGIN_R = 40; // matches mr-10
+import { useEffect, useState } from "react";
 
 export type PageName = "About Us" | "Services" | "Contact Us";
 
@@ -22,19 +19,8 @@ interface HeaderProps {
 }
 
 export default function Header({ currentPage, setCurrentPage }: HeaderProps) {
-  const headerRef = useRef<HTMLElement>(null);
-  const logoRef = useRef<HTMLImageElement>(null);
-  const linksRef = useRef<HTMLDivElement>(null);
-
-  const [collapsed, setCollapsed] = useState(false);
   const [open, setOpen] = useState(false);
 
-  const go = (page: PageName) => {
-    setCurrentPage(page);
-    setOpen(false);
-  };
-
-  // Sync state <-> URL hash so links are shareable / back button works
   useEffect(() => {
     const fromHash = () => {
       const h = window.location.hash.replace("#", "");
@@ -46,110 +32,56 @@ export default function Header({ currentPage, setCurrentPage }: HeaderProps) {
     return () => window.removeEventListener("hashchange", fromHash);
   }, [setCurrentPage]);
 
-  useEffect(() => {
-    const header = headerRef.current;
-    const logo = logoRef.current;
-    const linksEl = linksRef.current;
-    if (!header || !logo || !linksEl) return;
-
-    const check = () => {
-      const available = header.clientWidth - logo.offsetWidth - NAV_MARGIN_R;
-      const needed = linksEl.offsetWidth + MIN_GAP;
-      const shouldCollapse = needed > available;
-      setCollapsed(shouldCollapse);
-      if (!shouldCollapse) setOpen(false);
-    };
-
-    check();
-    const ro = new ResizeObserver(check);
-    ro.observe(header);
-    ro.observe(logo);
-    ro.observe(linksEl);
-    document.fonts?.ready.then(check);
-
-    return () => ro.disconnect();
-  }, []);
-
-  const linkClass = (page: PageName) =>
-    `font-normal ${currentPage === page ? "underline underline-offset-8" : ""}`;
+  const items = links.map((l) => (
+    <a
+      key={l.page}
+      href={`#${l.hash}`}
+      className={`hover:bg-[#2f9aff] ${
+        currentPage === l.page ? "underline underline-offset-8" : ""
+      }`}
+      onClick={() => {
+        setCurrentPage(l.page);
+        setOpen(false);
+      }}
+    >
+      {l.page}
+    </a>
+  ));
 
   return (
-    <header
-      ref={headerRef}
-      className="relative z-20 flex items-center justify-between"
-    >
+    <header className="relative z-20 flex items-center justify-between gap-4 pr-[calc(var(--logo)*0.07)] [--logo:clamp(180px,60vw,416px)]">
       <Image
-        ref={logoRef}
         src="/data/vector_art/logo.png"
         alt="PKJ Xeleritas Designs & Prints"
         width={416}
         height={70}
-        className="max-w-none shrink-0 translate-x-[-3.5%] translate-y-[-15%]"
+        className="h-auto w-[var(--logo)] -translate-x-[3.5%] -translate-y-[15%]"
       />
 
-      <nav className="mr-12 mt-6 flex shrink-0 items-center gap-4 whitespace-nowrap font-metropolis text-[22px] text-black">
-        <div
-          ref={linksRef}
-          className={
-            collapsed
-              ? "pointer-events-none invisible absolute flex gap-4"
-              : "flex gap-4"
-          }
-          aria-hidden={collapsed}
-        >
-          {links.map((l) => (
-            <a
-              key={l.page}
-              href={`#${l.hash}`}
-              className={linkClass(l.page)}
-              tabIndex={collapsed ? -1 : 0}
-              onClick={(e) => {
-                e.preventDefault();
-                window.history.pushState(null, "", `#${l.hash}`);
-                go(l.page);
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#2f9aff')}
-              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '')}
-            >
-              {l.page}
-            </a>
-          ))}
-        </div>
-
-        {collapsed && (
-          <button
-            className="rounded-md border-5 border-[#006dd4]"
-            type="button"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            onClick={() => setOpen((o) => !o)}
-            onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#006dd4')}
-            onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'transparent')}
-          >
-            {open ? <X color="#006dd4" /> : <Menu color="#006dd4" />}
-          </button>
-        )}
+      {/* Wide screens */}
+      <nav className="hidden shrink-0 translate-y-[calc(var(--logo)*0.025)] gap-4 whitespace-nowrap font-metropolis text-[22px] text-black min-[780px]:flex">
+        {items}
       </nav>
 
-      {collapsed && open && (
-        <div className="absolute right-10 top-full mt-2 flex min-w-44 flex-col gap-3 rounded-lg bg-[#a6ccff] p-4 font-metropolis text-[20px] text-black shadow-lg">
-          {links.map((l) => (
-            <a
-              key={l.page}
-              href={`#${l.hash}`}
-              className={linkClass(l.page)}
-              onClick={(e) => {
-                e.preventDefault();
-                window.history.pushState(null, "", `#${l.hash}`);
-                go(l.page);
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#2f9aff')}
-              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '')}
-            >
-              {l.page}
-            </a>
-          ))}
-        </div>
+      {/* Narrow screens */}
+      <button
+        type="button"
+        className="-m-2 shrink-0 translate-y-[calc(var(--logo)*0.01)] p-2 min-[780px]:hidden"
+        aria-label={open ? "Close menu" : "Open menu"}
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+      >
+        {open ? (
+          <X color="#006dd4" className="size-[calc(var(--logo)*0.1)]" />
+        ) : (
+          <Menu color="#006dd4" className="size-[calc(var(--logo)*0.1)]" />
+        )}
+      </button>
+
+      {open && (
+        <nav className="absolute right-[calc(var(--logo)*0.07)] top-full flex min-w-44 flex-col gap-3 rounded-lg bg-[#a6ccff] p-4 font-metropolis text-[20px] text-black shadow-lg min-[780px]:hidden">
+          {items}
+        </nav>
       )}
     </header>
   );
