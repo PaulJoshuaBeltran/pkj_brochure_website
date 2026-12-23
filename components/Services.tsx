@@ -1,16 +1,6 @@
 // components/Body.tsx
 import Image from "next/image";
 
-/*
- * >= 900px container: 2 columns -> text (30%) left, image (70%) right
- * <  900px container: 2 rows    -> image on top, text below
- * Everything is vertically centered between the header and the bottom margin.
- * The image keeps its ratio: width fills its column, height is capped so it
- * never pushes past the viewport (object-contain letterboxes if capped).
- *
- * Bottom margin (medium): pb-[clamp(24px,8vh,80px)]
- */
-
 export default function Services() {
   return (
     <section className="@container relative z-10 flex flex-1 items-center px-9 pb-[clamp(226px,8vh,230px)] pt-[clamp(8px,2vh,24px)]">
@@ -46,7 +36,7 @@ export default function Services() {
         <div className="order-1 min-w-0 @min-[900px]:order-2">
           <Image
             src="/data/vector_art/services.png"
-            alt="Services"
+            alt="PKJ Xeleritas graphic design and offset printing services"
             width={0}
             height={0}
             sizes="(min-width: 900px) 70vw, 100vw"

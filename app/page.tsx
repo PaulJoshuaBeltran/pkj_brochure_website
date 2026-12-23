@@ -15,9 +15,16 @@ export default function Page() {
       <div className="bg-regular pointer-events-none fixed inset-0 z-0" />
       <Header currentPage={currentPage} setCurrentPage={setCurrentPage} />
 
-      {currentPage === "About Us" && <Introduction />}
-      {currentPage === "Services" && <Services />}
-      {currentPage === "Contact Us" && <Contacts />}
+      {/* All sections stay in the HTML for crawlers. "contents" keeps the layout unchanged. */}
+      <div className={currentPage === "About Us" ? "contents" : "hidden"}>
+        <Introduction />
+      </div>
+      <div className={currentPage === "Services" ? "contents" : "hidden"}>
+        <Services />
+      </div>
+      <div className={currentPage === "Contact Us" ? "contents" : "hidden"}>
+        <Contacts />
+      </div>
     </main>
   );
 }

@@ -57,8 +57,8 @@ html::-webkit-scrollbar {
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --h-vh: 40;   /* 40% of tab height... */
-  --h-vw: 20;   /* ...plus 20% of tab width */
+  --h-vh: 40;
+  --h-vw: 20;
 }
 
 @theme inline {
