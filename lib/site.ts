@@ -10,8 +10,8 @@ export const businessJsonLd = {
   name: SITE_NAME,
   url: SITE_URL,
   description: SITE_DESCRIPTION,
-  image: `${SITE_URL}/data/vector_art/introduction.png`,
-  logo: `${SITE_URL}/data/vector_art/logo.png`,
+  image: `${SITE_URL}/data/vector_art/introduction.webp`,
+  logo: `${SITE_URL}/data/vector_art/logo.webp`,
   telephone: ["+63-2-7794-2338", "+63-945-408-4106"],
   email: "pkjxeleritas@gmail.com",
   address: {

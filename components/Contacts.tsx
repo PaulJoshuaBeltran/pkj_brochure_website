@@ -10,12 +10,10 @@ export default function Contacts() {
           @min-[900px]:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] @min-[900px]:gap-8
         "
       >
-        {/* Text: 30%, left in columns, below the image in rows */}
         <div className="order-2 mx-auto w-full max-w-[640px] @min-[900px]:order-1 @min-[900px]:mx-0 @min-[900px]:max-w-none">
           <p className="mt-[clamp(1px,1.5vh,1px)] font-metropolis text-black text-center text-[clamp(1.1rem,1vw,1.175rem)] leading-relaxed">
             Whenever you need quality printing of any kind, call us at<br></br>
             -- we aim to be your business partner.<br></br>
-            {/* <b>Contacts:</b><br></br> */}
             <b>Address</b>: Units 6 Paseo Alfonso, Brgy. Sta. Lucia,<br></br>
             Ortigas Ave. Ext., Rosario, Pasig City<br></br>
             <b>Telephone</b>: 7794-2338 | <b>Mobile</b>: 0945-408-4106<br></br>
@@ -23,10 +21,9 @@ export default function Contacts() {
           </p>
         </div>
 
-        {/* Image: 70%, right in columns, on top in rows */}
         <div className="order-1 min-w-0 @min-[900px]:order-2">
           <Image
-            src="/data/vector_art/contacts.png"
+            src="/data/vector_art/contacts.webp"
             alt="Contact PKJ Xeleritas Designs and Prints in Pasig City"
             width={0}
             height={0}

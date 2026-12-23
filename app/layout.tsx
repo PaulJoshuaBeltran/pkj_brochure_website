@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title,
     description: SITE_DESCRIPTION,
-    images: ["/data/vector_art/introduction.png"],
+    images: ["/data/vector_art/introduction.webp"],
   },
   twitter: { card: "summary_large_image" },
 };

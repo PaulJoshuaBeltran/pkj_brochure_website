@@ -10,7 +10,6 @@ export default function Introduction() {
           @min-[900px]:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] @min-[900px]:gap-8
         "
       >
-        {/* Text: 30%, left in columns, below the image in rows */}
         <div className="order-2 mx-auto w-full max-w-[640px] @min-[900px]:order-1 @min-[900px]:mx-0 @min-[900px]:max-w-none">
           <h1 className="font-metropolis text-center text-[clamp(1.5rem,min(4vw,4vh),3.5rem)] font-bold leading-tight">
             PKJ-XELERITAS DESIGNS &amp; PRINTS
@@ -20,10 +19,9 @@ export default function Introduction() {
           </p>
         </div>
 
-        {/* Image: 70%, right in columns, on top in rows */}
         <div className="order-1 min-w-0 @min-[900px]:order-2">
           <Image
-            src="/data/vector_art/introduction.png"
+            src="/data/vector_art/introduction.webp"
             alt="PKJ Xeleritas commercial printing company"
             loading="eager"
             fetchPriority="high"

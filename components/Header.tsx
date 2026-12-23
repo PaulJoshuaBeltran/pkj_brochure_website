@@ -51,7 +51,7 @@ export default function Header({ currentPage, setCurrentPage }: HeaderProps) {
   return (
     <header className="relative z-20 flex items-center justify-between gap-4 pr-[calc(var(--logo)*0.07)] [--logo:clamp(180px,60vw,416px)]">
       <Image
-        src="/data/vector_art/logo.png"
+        src="/data/vector_art/logo.webp"
         alt="PKJ Xeleritas Designs & Prints"
         width={416}
         height={70}

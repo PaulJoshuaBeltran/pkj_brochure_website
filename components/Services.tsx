@@ -10,7 +10,6 @@ export default function Services() {
           @min-[900px]:grid-cols-[minmax(0,5fr)_minmax(0,5fr)] @min-[900px]:gap-8
         "
       >
-        {/* Text: 30%, left in columns, below the image in rows */}
         <div className="order-2 mx-auto w-full max-w-[640px] @min-[900px]:order-1 @min-[900px]:mx-0 @min-[900px]:max-w-none">
           <div className="font-metropolis text-black text-[clamp(1.1rem,1vw,1.975rem)] leading-relaxed space-y-4">
             <p>
@@ -32,10 +31,9 @@ export default function Services() {
           </div>
         </div>
 
-        {/* Image: 70%, right in columns, on top in rows */}
         <div className="order-1 min-w-0 @min-[900px]:order-2">
           <Image
-            src="/data/vector_art/services.png"
+            src="/data/vector_art/services.webp"
             alt="PKJ Xeleritas graphic design and offset printing services"
             width={0}
             height={0}
