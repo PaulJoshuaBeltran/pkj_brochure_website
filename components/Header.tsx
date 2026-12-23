@@ -59,14 +59,14 @@ export default function Header({ currentPage, setCurrentPage }: HeaderProps) {
       />
 
       {/* Wide screens */}
-      <nav className="hidden shrink-0 translate-y-[calc(var(--logo)*0.025)] gap-4 whitespace-nowrap font-metropolis text-[22px] text-black min-[780px]:flex">
+      <nav className="hidden shrink-0 translate-y-[calc(var(--logo)*0.035)] gap-4 whitespace-nowrap font-metropolis text-[22px] text-black min-[780px]:flex">
         {items}
       </nav>
 
       {/* Narrow screens */}
       <button
         type="button"
-        className="-m-2 shrink-0 translate-y-[calc(var(--logo)*0.01)] p-2 min-[780px]:hidden"
+        className="-m-2 shrink-0 translate-y-[calc(var(--logo)*0.014)] p-2 min-[780px]:hidden"
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
